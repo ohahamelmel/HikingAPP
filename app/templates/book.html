@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Book a Hike - HikeBook Cebu{% endblock %}
+{% block content %}
+<section class="booking-layout">
+  <div class="booking-main">
+    <h1>Book a Hike</h1>
+    {% if message %}
+      <div class="notice {{ status }}">{{ message }}</div>
+    {% endif %}
+
+    <form class="form" method="post">
+      <div class="field">
+        <label for="hike_slug">Select Hike</label>
+        <select id="hike_slug" name="hike_slug" required>
+          <option value="">-- Choose a hike --</option>
+          {% for h in hikes %}
+            <option value="{{ h.slug }}" {% if selected_slug == h.slug %}selected{% endif %}>
+              {{ h.name }} — PHP {{ h.price }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <input id="guests" name="guests" type="number" min="1" value="1" required />
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Confirm Booking</button>
+    </form>
+  </div>
+
+  <aside class="booking-summary">
+    <div class="card">
+      <h3>Summary</h3>
+      {% if selected_hike %}
+        <img src="{{ selected_hike.image_url }}" alt="{{ selected_hike.name }}" style="width:100%;height:180px;object-fit:cover;border-radius:8px" />
+        <p><strong>{{ selected_hike.name }}</strong></p>
+        <p>Price per guest: PHP {{ selected_hike.price }}</p>
+      {% else %}
+        <p>Select a hike to see details here.</p>
+      {% endif %}
+      <p class="muted">Total updates after you enter guests.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}
+
